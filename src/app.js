@@ -15,6 +15,16 @@ app.delete('/notes/:index', (req, res) => {
         message: `Note at index ${noteIndex} deleted successfully`,
         notes : notes
     });
-    
+
+    app.patch('/notes/:index', (req, res) => {
+        const noteIndex = parseInt(req.params.index);
+        const updatedNote = req.body.note;
+        updateNote(noteIndex, updatedNote);
+        res.status(200).json({
+            message: `Note at index ${noteIndex} updated successfully`,
+            notes : notes
+        });
+    });
+
 });
 module.exports = app;
