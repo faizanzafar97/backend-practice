@@ -2,14 +2,14 @@ const express = require('express');
 
 const app = express();
 
-app.get('/notes', (req, res) => {
+function getNotes(req, res) {
     res.status(200).json({
         message: 'Notes endpoint',
         notes
     });
-});
+}
 
-app.delete('/notes/:index', (req, res) => {
+function deleteNoteByIndex(req, res) {
     const noteIndex = parseInt(req.params.index);
 
     deleteNote(noteIndex);
@@ -18,9 +18,9 @@ app.delete('/notes/:index', (req, res) => {
         message: `Note at index ${noteIndex} deleted successfully`,
         notes
     });
-});
+}
 
-app.patch('/notes/:index', (req, res) => {
+function updateNoteByIndex(req, res) {
     const noteIndex = parseInt(req.params.index);
     const updatedNote = req.body.note;
 
@@ -30,6 +30,10 @@ app.patch('/notes/:index', (req, res) => {
         message: `Note at index ${noteIndex} updated successfully`,
         notes
     });
-});
+}
+
+app.get('/notes', getNotes);
+app.delete('/notes/:index', deleteNoteByIndex);
+app.patch('/notes/:index', updateNoteByIndex);
 
 module.exports = app;
