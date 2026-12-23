@@ -1,4 +1,17 @@
 const express = require('express');
 const app = express();
+const Note = require('./models/note.model');
+
+app.use(express.json());
+
+
+app.post('/notes', async (req, res) => {
+    const data=req.body;
+   await Note.create({
+        title:data.title,
+        description: data.description
+    })
+    res.status(200).json({message:'Note created successfully'});
+});
 
 module.exports = app;
