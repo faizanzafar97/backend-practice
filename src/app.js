@@ -19,4 +19,10 @@ app.get('/notes', async (req, res) => {
     res.status(200).json(notes);
 });
 
+app.delete('/notes/:id', async (req, res) => {
+    const id=req.params.id;
+    await Note.findOneAndDelete(id);
+    res.status(200).json({message:'Note deleted successfully'});
+});
+
 module.exports = app;
