@@ -14,4 +14,9 @@ app.post('/notes', async (req, res) => {
     res.status(200).json({message:'Note created successfully'});
 });
 
+app.get('/notes', async (req, res) => {
+    const notes=await Note.find();
+    res.status(200).json(notes);
+});
+
 module.exports = app;
