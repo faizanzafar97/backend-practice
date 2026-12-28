@@ -1,8 +1,11 @@
 const mongoose = require('mongoose');
 
 async function connectDB() {
-  await mongoose.connect('mongodb+srv://yt:pym4FHsCfQIwAwi5@yt-complete-backend.88ikc9j.mongodb.net/halley');
+  if (!process.env.MONGODB_URI) {
+    throw new Error('Set MONGODB_URI in your .env file.');
+  }
 
+  await mongoose.connect(process.env.MONGODB_URI);
   console.log('MongoDB connected');
 }
 
